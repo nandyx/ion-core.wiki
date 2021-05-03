@@ -20,7 +20,8 @@ $ npm i -g cordova-res
 ```
 $ cordova-res ios --skip-config --copy
 ```
-results:
+> results:
+
 ![](https://i.imgur.com/6XLJ3Va.png)
 
 
