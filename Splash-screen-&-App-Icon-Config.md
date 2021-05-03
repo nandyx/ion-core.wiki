@@ -1,7 +1,7 @@
 # Splash screen & App Icon Config
 
 ## Pre requisits
-1. install cordova-res NPM dependency:
+1. install `cordova-res` NPM dependency:
 
 ```
 $ npm i -g cordova-res
