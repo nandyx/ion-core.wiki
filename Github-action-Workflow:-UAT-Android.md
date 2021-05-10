@@ -10,47 +10,4 @@ In the [Encrypted secrets](https://docs.github.com/es/actions/reference/encrypte
 
 ## Pipeline
 
-```
-name: UAT android
-
-on: 
-  push:
-    branches: 
-      - dev
-jobs:
-  build:
-    name: Build APK
-    runs-on: macos-latest
-    steps:
-      - name: Checkout source
-        uses: actions/checkout@v2
-
-      - name: Setup java
-        uses: actions/setup-java@v1
-        with:
-          java-version: 1.8
-
-      - name: Setup Node.js
-        uses: actions/setup-node@v1
-        with:
-          node-version: 12.x
-
-      - name: Install Ionic
-        run: npm install -g @ionic/cli
-
-      - name: Install Firebase
-        run: npm i -g firebase-tools
-
-      - name: Install app dependencies
-        run: npm i
-        
-      - name: Update code (staging)
-        run: npm run sync
- 
-      - name: build android
-        run: cd android && ./gradlew assembleDebug  
-          
-      - name: Upload artifact to App Distribution
-        run: firebase appdistribution:distribute android/app/build/outputs/apk/debug/app-debug.apk --app ${{secrets.FIREBASE_APP_ID}}  --token ${{secrets.FIREBASE_TOKEN}} --groups testers --release-notes "${{github.event.head_commit.message}}"
-
-```
+https://gist.github.com/nandyx/1e10c3b43c5c6fe1f44da1658f8c7c33
